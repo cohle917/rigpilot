@@ -1,0 +1,19 @@
+# IDE and agent-local files
+.idea/
+.vscode/
+.claude/
+
+# Frontend dependencies and build output
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# Backend build output
+backend/target/
+
+# Local environment and logs
+.env
+.env.*
+!.env.example
+*.log
+

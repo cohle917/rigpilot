@@ -1,8 +1,30 @@
 import { defineStore } from 'pinia'
-import { computed, ref } from 'vue'
+import { computed, ref, watch } from 'vue'
+
+const STORAGE_KEY = 'rigpilot-build'
+
+function loadSavedBuild() {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY)
+    const parsed = saved ? JSON.parse(saved) : {}
+    return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : {}
+  } catch {
+    return {}
+  }
+}
+
+function saveBuild(value) {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(value))
+  } catch {
+    // Storage can be unavailable in private or restricted browser contexts.
+  }
+}
 
 export const useBuildStore = defineStore('build', () => {
-  const selectedComponents = ref({})
+  const selectedComponents = ref(loadSavedBuild())
+
+  watch(selectedComponents, saveBuild, { deep: true })
 
   const totalPriceMin = computed(() =>
     Object.values(selectedComponents.value)

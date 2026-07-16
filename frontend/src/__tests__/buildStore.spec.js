@@ -1,9 +1,11 @@
 import { describe, it, expect, beforeEach } from 'vitest'
+import { nextTick } from 'vue'
 import { setActivePinia, createPinia } from 'pinia'
 import { useBuildStore } from '../stores/build.js'
 
 describe('buildStore', () => {
   beforeEach(() => {
+    localStorage.clear()
     setActivePinia(createPinia())
   })
 
@@ -71,5 +73,17 @@ describe('buildStore', () => {
 
     expect(store.selectedComponents).toEqual({})
     expect(store.totalPriceMin).toBe(0)
+  })
+
+  it('restores the current build from local storage', async () => {
+    const store = useBuildStore()
+    const cpu = { id: 1, categoryId: 1, name: 'CPU', priceMin: 1800, priceMax: 2000 }
+    store.selectComponent(1, cpu)
+    await nextTick()
+
+    setActivePinia(createPinia())
+    const restoredStore = useBuildStore()
+
+    expect(restoredStore.selectedComponents[1]).toEqual(cpu)
   })
 })

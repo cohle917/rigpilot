@@ -22,10 +22,6 @@ export function fetchComponents(categoryId) {
   return api.get('/components', { params: { categoryId } })
 }
 
-export function fetchComponent(id) {
-  return api.get(`/components/${id}`)
-}
-
 export function searchComponents(keyword, categoryId) {
   return api.get('/components/search', { params: { keyword, categoryId } })
 }

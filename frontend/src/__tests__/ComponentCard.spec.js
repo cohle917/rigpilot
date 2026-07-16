@@ -17,6 +17,7 @@ describe('ComponentCard', () => {
   it('renders component name and brand', () => {
     const wrapper = mount(ComponentCard, { props: defaultProps })
 
+    expect(wrapper.element.tagName).toBe('BUTTON')
     expect(wrapper.text()).toContain('i5-14600KF 散片')
     expect(wrapper.text()).toContain('Intel')
   })
@@ -24,7 +25,7 @@ describe('ComponentCard', () => {
   it('renders price range', () => {
     const wrapper = mount(ComponentCard, { props: defaultProps })
 
-    expect(wrapper.text()).toContain('¥1800 ~ ¥2000')
+    expect(wrapper.text()).toContain('¥1800~2000')
   })
 
   it('applies selected style when selected', () => {

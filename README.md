@@ -1,6 +1,6 @@
-# 攒机助手
+# RigPilot
 
-面向中国市场的 PC 攒机选配工具。自由选择 8 大品类的配件型号，实时汇总参考总价，一键跳转京东比价。
+面向中国市场的 PC 装机选配工具。自由选择 8 大品类的配件型号，实时汇总参考总价，一键跳转京东查价。
 
 ## 技术栈
 
@@ -35,8 +35,8 @@ diy/
 ├── backend/
 │   ├── pom.xml
 │   └── src/
-│       ├── main/java/com/pcdiy/
-│       │   ├── PcDiyApplication.java
+│       ├── main/java/com/rigpilot/
+│       │   ├── RigPilotApplication.java
 │       │   ├── config/           # CORS、全局异常处理
 │       │   ├── entity/           # JPA 实体
 │       │   ├── repository/       # Spring Data 仓库
@@ -47,7 +47,7 @@ diy/
 │       │   ├── application.yml
 │       │   ├── schema.sql        # 建表 DDL
 │       │   └── data.sql          # 种子数据
-│       └── test/                 # 13 个单元测试
+│       └── test/                 # 后端单元与接口测试
 ├── frontend/
 │   ├── index.html
 │   ├── vite.config.js
@@ -60,10 +60,8 @@ diy/
 │       ├── stores/build.js       # Pinia 选配状态
 │       ├── components/           # 5 个组件
 │       ├── pages/                # 2 个页面
-│       └── __tests__/            # 12 个单元测试
-└── docs/superpowers/
-    ├── specs/                    # 设计文档
-    └── plans/                    # 实施计划
+│       └── __tests__/            # 前端组件与状态测试
+└── docs/superpowers/specs/       # 设计文档
 ```
 
 ## 快速开始
@@ -81,9 +79,22 @@ diy/
 CREATE DATABASE IF NOT EXISTS pc_diy DEFAULT CHARACTER SET utf8mb4;
 ```
 
-### 2. 修改数据库密码
+### 2. 配置数据库连接
 
-编辑 `backend/src/main/resources/application.yml`，将 `password` 改为你的 MySQL root 密码。
+数据库连接通过环境变量覆盖，不要把本机密码写入版本库。PowerShell 示例：
+
+```powershell
+$env:DB_USERNAME = "root"
+$env:DB_PASSWORD = "你的 MySQL 密码"
+```
+
+首次连接全新的空数据库时，再临时启用初始化：
+
+```powershell
+$env:DB_INIT_MODE = "always"
+```
+
+初始化完成后应移除该变量或设为 `never`。默认不会执行建表和种子脚本，已有数据库也不会在启动时被改写。初始化脚本本身不再删除表，并为新表添加了防重复约束；正式环境仍建议使用 Flyway 或 Liquibase 管理迁移。还可以通过 `DB_URL` 和 `CORS_ALLOWED_ORIGINS` 覆盖连接地址与允许访问的前端来源。
 
 ### 3. 启动后端
 
@@ -140,13 +151,13 @@ npm run dev
 ## 测试
 
 ```bash
-# 后端测试 (13 tests)
+# 后端测试
 cd backend && mvn test
 
-# 前端测试 (12 tests)
+# 前端测试
 cd frontend && npx vitest run
 ```
 
 ## 设计
 
-详见 [设计文档](docs/superpowers/specs/2026-06-05-pc-diy-builder-design.md) 和 [实施计划](docs/superpowers/plans/2026-06-05-pc-diy-builder-plan.md)。
+详见 [设计文档](docs/superpowers/specs/2026-06-05-rigpilot-design.md)。
