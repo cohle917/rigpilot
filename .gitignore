@@ -2,6 +2,7 @@
 .idea/
 .vscode/
 .claude/
+.superpowers/
 
 # Frontend dependencies and build output
 frontend/node_modules/
