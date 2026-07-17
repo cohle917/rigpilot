@@ -48,9 +48,10 @@ class PriceLinkControllerTest {
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(request)))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$", hasSize(1)))
-                .andExpect(jsonPath("$[0].url").isNotEmpty())
-                .andExpect(jsonPath("$[0].priceMin").value(1800));
+                .andExpect(jsonPath("$.code").value(0))
+                .andExpect(jsonPath("$.data", hasSize(1)))
+                .andExpect(jsonPath("$.data[0].url").isNotEmpty())
+                .andExpect(jsonPath("$.data[0].priceMin").value(1800));
     }
 
     @Test
@@ -62,6 +63,8 @@ class PriceLinkControllerTest {
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(request)))
                 .andExpect(status().isBadRequest())
-                .andExpect(jsonPath("$.message").value("至少选择一个配件"));
+                .andExpect(jsonPath("$.code").value(400))
+                .andExpect(jsonPath("$.message").value("至少选择一个配件"))
+                .andExpect(jsonPath("$.data").doesNotExist());
     }
 }

@@ -1,5 +1,6 @@
 package com.rigpilot.controller;
 
+import com.rigpilot.dto.ApiResponse;
 import com.rigpilot.entity.Category;
 import com.rigpilot.service.CategoryService;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -19,7 +20,7 @@ public class CategoryController {
     }
 
     @GetMapping
-    public List<Category> getAllCategories() {
-        return categoryService.getAllCategories();
+    public ApiResponse<List<Category>> getAllCategories() {
+        return ApiResponse.success(categoryService.getAllCategories());
     }
 }

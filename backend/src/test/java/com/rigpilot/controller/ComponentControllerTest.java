@@ -12,8 +12,6 @@ import java.math.BigDecimal;
 import java.util.List;
 
 import static org.hamcrest.Matchers.hasSize;
-import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
@@ -35,8 +33,18 @@ class ComponentControllerTest {
 
         mockMvc.perform(get("/api/components?categoryId=1"))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$", hasSize(1)))
-                .andExpect(jsonPath("$[0].name").value("i5-14600KF 散片"));
+                .andExpect(jsonPath("$.code").value(0))
+                .andExpect(jsonPath("$.data", hasSize(1)))
+                .andExpect(jsonPath("$.data[0].name").value("i5-14600KF 散片"));
+    }
+
+    @Test
+    void shouldReturnUnifiedErrorWhenCategoryIdIsMissing() throws Exception {
+        mockMvc.perform(get("/api/components"))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.code").value(400))
+                .andExpect(jsonPath("$.message").value("缺少必要参数: categoryId"))
+                .andExpect(jsonPath("$.data").doesNotExist());
     }
 
     @Test
@@ -47,7 +55,8 @@ class ComponentControllerTest {
 
         mockMvc.perform(get("/api/components/1"))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.name").value("i5-14600KF 散片"));
+                .andExpect(jsonPath("$.code").value(0))
+                .andExpect(jsonPath("$.data.name").value("i5-14600KF 散片"));
     }
 
     @Test
@@ -55,7 +64,10 @@ class ComponentControllerTest {
         when(componentService.getComponentById(999L)).thenReturn(null);
 
         mockMvc.perform(get("/api/components/999"))
-                .andExpect(status().isNotFound());
+                .andExpect(status().isNotFound())
+                .andExpect(jsonPath("$.code").value(404))
+                .andExpect(jsonPath("$.message").value("配件不存在"))
+                .andExpect(jsonPath("$.data").doesNotExist());
     }
 
     @Test
@@ -66,7 +78,8 @@ class ComponentControllerTest {
 
         mockMvc.perform(get("/api/components/search?keyword=14600&categoryId=1"))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$[0].name").value("i5-14600KF 散片"));
+                .andExpect(jsonPath("$.code").value(0))
+                .andExpect(jsonPath("$.data[0].name").value("i5-14600KF 散片"));
     }
 
     private Component createComponent(Long id, Integer categoryId, String name,

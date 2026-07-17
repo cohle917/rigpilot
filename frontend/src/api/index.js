@@ -6,7 +6,7 @@ const api = axios.create({
 })
 
 api.interceptors.response.use(
-  response => response.data,
+  response => response.data.data,
   error => {
     const message = error.response?.data?.message || '网络错误，请稍后重试'
     console.error('API Error:', message)

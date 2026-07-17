@@ -1,5 +1,6 @@
 package com.rigpilot.controller;
 
+import com.rigpilot.dto.ApiResponse;
 import com.rigpilot.dto.ComponentLinkDto;
 import com.rigpilot.dto.PriceLinkRequest;
 import com.rigpilot.service.PriceLinkService;
@@ -19,7 +20,7 @@ public class PriceLinkController {
     }
 
     @PostMapping("/links")
-    public List<ComponentLinkDto> generateLinks(@Valid @RequestBody PriceLinkRequest request) {
-        return priceLinkService.generateLinks(request.getComponentIds());
+    public ApiResponse<List<ComponentLinkDto>> generateLinks(@Valid @RequestBody PriceLinkRequest request) {
+        return ApiResponse.success(priceLinkService.generateLinks(request.getComponentIds()));
     }
 }

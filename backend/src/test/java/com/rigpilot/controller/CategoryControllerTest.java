@@ -1,6 +1,5 @@
 package com.rigpilot.controller;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
 import com.rigpilot.entity.Category;
 import com.rigpilot.service.CategoryService;
 import org.junit.jupiter.api.Test;
@@ -41,8 +40,19 @@ class CategoryControllerTest {
 
         mockMvc.perform(get("/api/categories"))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$", hasSize(2)))
-                .andExpect(jsonPath("$[0].name").value("CPU"))
-                .andExpect(jsonPath("$[1].name").value("主板"));
+                .andExpect(jsonPath("$.code").value(0))
+                .andExpect(jsonPath("$.message").value("success"))
+                .andExpect(jsonPath("$.data", hasSize(2)))
+                .andExpect(jsonPath("$.data[0].name").value("CPU"))
+                .andExpect(jsonPath("$.data[1].name").value("主板"));
+    }
+
+    @Test
+    void shouldReturnUnifiedErrorForUnknownApi() throws Exception {
+        mockMvc.perform(get("/api/not-found"))
+                .andExpect(status().isNotFound())
+                .andExpect(jsonPath("$.code").value(404))
+                .andExpect(jsonPath("$.message").value("接口不存在"))
+                .andExpect(jsonPath("$.data").doesNotExist());
     }
 }

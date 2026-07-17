@@ -121,6 +121,18 @@ npm run dev
 
 ## API 接口
 
+所有业务接口采用统一 JSON 响应格式：
+
+```json
+{
+  "code": 0,
+  "message": "success",
+  "data": {}
+}
+```
+
+成功响应的 `code` 为 `0`；失败响应的 `code` 与 HTTP 状态码一致，`data` 为 `null`。HTTP 状态码仍用于表达请求结果。
+
 | 方法 | 路径 | 说明 |
 |------|------|------|
 | GET | `/api/categories` | 获取所有品类 |
@@ -136,16 +148,20 @@ npm run dev
 { "componentIds": [1, 5, 8] }
 
 // 响应
-[
-  {
-    "componentId": 1,
-    "name": "i5-14600KF 散片",
-    "brand": "Intel",
-    "priceMin": 1800.00,
-    "priceMax": 2000.00,
-    "url": "https://search.jd.com/Search?keyword=i5-14600KF+%E6%95%A3%E7%89%87"
-  }
-]
+{
+  "code": 0,
+  "message": "success",
+  "data": [
+    {
+      "componentId": 1,
+      "name": "i5-14600KF 散片",
+      "brand": "Intel",
+      "priceMin": 1800.00,
+      "priceMax": 2000.00,
+      "url": "https://search.jd.com/Search?keyword=i5-14600KF+%E6%95%A3%E7%89%87"
+    }
+  ]
+}
 ```
 
 ## 测试
